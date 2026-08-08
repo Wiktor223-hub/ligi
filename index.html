@@ -1,0 +1,3485 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TypujLigę 2.0</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#0f172a;
+    color:#f8fafc;
+    min-height:100vh;
+}
+
+button,
+input{
+    font:inherit;
+}
+
+button{
+    border:0;
+    border-radius:10px;
+    padding:11px 16px;
+    cursor:pointer;
+    background:#2563eb;
+    color:white;
+    font-weight:700;
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-1px);
+    opacity:.92;
+}
+
+button:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.light{
+    background:#e2e8f0;
+    color:#0f172a;
+}
+
+.secondary{
+    background:#475569;
+}
+
+.success{
+    background:#16a34a;
+}
+
+.warning{
+    background:#d97706;
+}
+
+.danger{
+    background:#dc2626;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.container{
+    width:min(1200px,94%);
+    margin:auto;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:#020617;
+    border-bottom:1px solid #1e293b;
+}
+
+.header-inner{
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.header-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+section{
+    padding:35px 0;
+}
+
+.hero{
+    background:linear-gradient(135deg,#1e293b,#172554);
+    border:1px solid #334155;
+    border-radius:20px;
+    padding:35px;
+    margin-bottom:30px;
+}
+
+.hero h1{
+    font-size:38px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    color:#cbd5e1;
+    line-height:1.6;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+h3{
+    margin-bottom:12px;
+}
+
+.small{
+    color:#94a3b8;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.notice,
+.warning-box{
+    margin-top:18px;
+    padding:16px;
+    border-radius:12px;
+    background:#172554;
+    border:1px solid #1d4ed8;
+    line-height:1.7;
+}
+
+.warning-box{
+    background:#451a03;
+    border-color:#d97706;
+}
+
+.leagues{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:18px;
+}
+
+.league-card{
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:18px;
+    padding:22px;
+}
+
+.league-card-icon{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.league-card p{
+    color:#94a3b8;
+    margin:6px 0;
+}
+
+.league-card button{
+    margin-top:10px;
+    margin-right:5px;
+}
+
+.form-box{
+    max-width:450px;
+    margin:50px auto;
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:18px;
+    padding:30px;
+}
+
+.form-box h2{
+    text-align:center;
+}
+
+label{
+    display:block;
+    margin:15px 0 7px;
+    font-weight:700;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:9px;
+    border:1px solid #475569;
+    background:#0f172a;
+    color:#fff;
+    outline:none;
+}
+
+input:focus{
+    border-color:#3b82f6;
+}
+
+.form-box button{
+    width:100%;
+    margin-top:14px;
+}
+
+.message{
+    margin-top:15px;
+    padding:10px;
+    border-radius:8px;
+    background:#172554;
+}
+
+.typing-container{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+.team-list{
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:18px;
+    padding:22px;
+}
+
+.typing-team{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#0f172a;
+    border:1px solid #334155;
+    border-radius:10px;
+    padding:11px;
+    margin:8px 0;
+}
+
+.position{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#2563eb;
+    font-weight:900;
+    flex-shrink:0;
+}
+
+.team-name{
+    flex:1;
+    font-weight:700;
+}
+
+.move-up,
+.move-down{
+    padding:7px 10px;
+    background:#334155;
+}
+
+#saveGuessButton{
+    width:100%;
+    margin-top:15px;
+}
+
+.rank-card{
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:18px;
+    padding:20px;
+    margin-bottom:18px;
+}
+
+.ranking-row{
+    display:grid;
+    grid-template-columns:55px 1fr 90px 100px;
+    gap:10px;
+    align-items:center;
+    padding:12px;
+    border-bottom:1px solid #334155;
+}
+
+.ranking-row:last-child{
+    border-bottom:0;
+}
+
+.rank-number{
+    font-size:22px;
+    font-weight:900;
+}
+
+.points{
+    font-weight:900;
+    text-align:right;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:rgba(0,0,0,.75);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-content{
+    width:min(1200px,100%);
+    max-height:92vh;
+    overflow:auto;
+    background:#0f172a;
+    border:1px solid #334155;
+    border-radius:20px;
+}
+
+.modal-header{
+    padding:22px;
+    border-bottom:1px solid #334155;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.admin-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:15px;
+    border-bottom:1px solid #334155;
+}
+
+.admin-tab{
+    background:#1e293b;
+}
+
+.admin-tab.active{
+    background:#2563eb;
+}
+
+.admin-body{
+    padding:20px;
+}
+
+.admin-pane{
+    display:none;
+}
+
+.admin-pane.active{
+    display:block;
+}
+
+.admin-section{
+    background:#1e293b;
+    border:1px solid #334155;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.admin-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.admin-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.admin-team{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:7px 0;
+    background:#0f172a;
+    padding:8px;
+    border-radius:8px;
+}
+
+.admin-team span{
+    flex:1;
+}
+
+.score-box{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.user-row{
+    display:grid;
+    grid-template-columns:1fr 1fr 100px;
+    gap:10px;
+    align-items:center;
+    padding:10px;
+    border-bottom:1px solid #334155;
+}
+
+.status-open{
+    color:#4ade80;
+    font-weight:900;
+}
+
+.status-closed{
+    color:#f87171;
+    font-weight:900;
+}
+
+.source-note{
+    margin-top:30px;
+    padding:18px;
+    background:#020617;
+    border-radius:12px;
+    color:#94a3b8;
+    line-height:1.7;
+}
+
+footer{
+    padding:30px 0;
+    color:#64748b;
+    text-align:center;
+}
+
+@media(max-width:800px){
+    .header-inner{
+        align-items:flex-start;
+        flex-direction:column;
+        padding:15px 0;
+    }
+
+    .typing-container{
+        grid-template-columns:1fr;
+    }
+
+    .ranking-row{
+        grid-template-columns:40px 1fr 70px;
+    }
+
+    .ranking-row .date-col{
+        display:none;
+    }
+
+    .score-box{
+        grid-template-columns:1fr 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-inner">
+
+    <div class="logo">
+        ⚽ TypujLigę <span style="color:#3b82f6">2.0</span>
+    </div>
+
+    <div class="header-actions">
+
+        <button class="light" onclick="showHome()">
+            Strona główna
+        </button>
+
+        <button class="light" onclick="showRankings()">
+            🏆 Rankingi
+        </button>
+
+        <button class="light" id="loginButton" onclick="openLogin()">
+            Zaloguj
+        </button>
+
+        <button id="adminButton"
+                class="warning hidden"
+                onclick="openAdmin()">
+            🛠️ Administrator
+        </button>
+
+        <button id="logoutButton"
+                class="danger hidden"
+                onclick="logout()">
+            Wyloguj
+        </button>
+
+    </div>
+
+</div>
+</header>
+
+
+<main class="container">
+
+<!-- HOME -->
+
+<section id="homePage">
+
+    <div class="hero">
+
+        <h1>⚽ TypujLigę</h1>
+
+        <p>
+            Wytypuj końcową kolejność drużyn w polskich ligach.
+            Za poprawne ustawienie drużyn otrzymujesz punkty.
+        </p>
+
+        <div id="currentUserBox"></div>
+
+        <div class="notice">
+
+            <b>System punktacji:</b><br>
+
+            Dokładne miejsce:
+            <b id="homeScoreExact">5 pkt</b><br>
+
+            Różnica 1 miejsca:
+            <b id="homeScoreDiff1">3 pkt</b><br>
+
+            Różnica 2 miejsc:
+            <b id="homeScoreDiff2">1 pkt</b><br>
+
+            Większa różnica:
+            <b id="homeScoreOther">0 pkt</b>
+
+        </div>
+
+    </div>
+
+    <h2>Ligi 2026/2027</h2>
+
+    <div id="leagueCards" class="leagues"></div>
+
+    <div class="source-note">
+
+        <b>Terminy zakończenia głosowania:</b><br>
+        Ekstraklasa — 22.05.2027<br>
+        1. Liga — 24.05.2027<br>
+        2. Liga — 30.05.2027<br>
+        3. Liga — 30.05.2027
+
+    </div>
+
+</section>
+
+
+<!-- TYPING -->
+
+<section id="typingPage" class="hidden">
+
+    <div class="hero">
+
+        <button class="secondary" onclick="showHome()">
+            ← Wróć
+        </button>
+
+        <h1 id="typingTitle"></h1>
+
+        <div id="typingStatus"></div>
+
+    </div>
+
+    <div class="typing-container">
+
+        <div class="team-list">
+
+            <h2>Twoje typowanie</h2>
+
+            <p class="small">
+                Ustaw drużyny od 1. miejsca do ostatniego.
+            </p>
+
+            <div id="typingTeams"></div>
+
+            <button id="saveGuessButton"
+                    class="success"
+                    onclick="saveGuess()">
+                💾 Zapisz typowanie
+            </button>
+
+        </div>
+
+        <div class="team-list">
+
+            <h3>Informacje</h3>
+
+            <div id="typingInfo"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RANKINGS -->
+
+<section id="rankingsPage" class="hidden">
+
+    <div class="hero">
+
+        <button class="secondary" onclick="showHome()">
+            ← Wróć
+        </button>
+
+        <h1>🏆 Rankingi</h1>
+
+        <p>
+            Ranking konkretnej ligi zostanie pokazany
+            dopiero po zakończeniu głosowania i zatwierdzeniu
+            oficjalnej tabeli przez administratora.
+        </p>
+
+    </div>
+
+    <div id="rankingsContent"></div>
+
+</section>
+
+
+<!-- LOGIN -->
+
+<section id="loginPage" class="hidden">
+
+    <div class="form-box">
+
+        <h2>🔐 Logowanie</h2>
+
+        <label>E-mail</label>
+
+        <input id="loginEmail"
+               type="email"
+               placeholder="twoj@email.pl">
+
+        <label>Hasło</label>
+
+        <input id="loginPassword"
+               type="password"
+               placeholder="Hasło">
+
+        <button onclick="login()">
+            Zaloguj
+        </button>
+
+        <button class="light"
+                onclick="showRegister()">
+            Nie masz konta? Rejestracja
+        </button>
+
+        <div id="loginMessage"></div>
+
+    </div>
+
+</section>
+
+
+<!-- REGISTER -->
+
+<section id="registerPage" class="hidden">
+
+    <div class="form-box">
+
+        <h2>👤 Rejestracja</h2>
+
+        <label>Imię / pseudonim</label>
+
+        <input id="registerName"
+               type="text"
+               placeholder="np. Jan">
+
+        <label>E-mail</label>
+
+        <input id="registerEmail"
+               type="email"
+               placeholder="twoj@email.pl">
+
+        <label>Hasło</label>
+
+        <input id="registerPassword"
+               type="password"
+               placeholder="Minimum 6 znaków">
+
+        <button class="success"
+                onclick="register()">
+            Utwórz konto
+        </button>
+
+        <button class="light"
+                onclick="openLogin()">
+            Mam już konto
+        </button>
+
+        <div id="registerMessage"></div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ADMIN -->
+
+<div id="adminModal"
+     class="modal hidden">
+
+<div class="modal-content">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h2>🛠️ Panel administratora 2.0</h2>
+
+            <div class="small">
+                Zarządzanie użytkownikami, ligami,
+                wynikami, rankingami i ustawieniami.
+            </div>
+
+        </div>
+
+        <button class="danger"
+                onclick="closeAdmin()">
+            Zamknij
+        </button>
+
+    </div>
+
+
+    <div class="admin-tabs">
+
+        <button class="admin-tab active"
+                onclick="adminTab('dashboard',this)">
+            📊 Dashboard
+        </button>
+
+        <button class="admin-tab"
+                onclick="adminTab('users',this)">
+            👥 Użytkownicy
+        </button>
+
+        <button class="admin-tab"
+                onclick="adminTab('leagues',this)">
+            ⚽ Ligi
+        </button>
+
+        <button class="admin-tab"
+                onclick="adminTab('results',this)">
+            🏆 Wyniki
+        </button>
+
+        <button class="admin-tab"
+                onclick="adminTab('rankings',this)">
+            📈 Rankingi
+        </button>
+
+        <button class="admin-tab"
+                onclick="adminTab('backup',this)">
+            💾 Backup
+        </button>
+
+        <button class="admin-tab"
+                onclick="adminTab('settings',this)">
+            ⚙️ Ustawienia
+        </button>
+
+    </div>
+
+
+    <div class="admin-body">
+
+
+        <!-- DASHBOARD -->
+
+        <section id="admin-dashboard"
+                 class="admin-pane active">
+
+            <div class="admin-section">
+
+                <h3>📊 Dashboard</h3>
+
+                <div id="dashboardContent"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- USERS -->
+
+        <section id="admin-users"
+                 class="admin-pane">
+
+            <div class="admin-section">
+
+                <h3>👥 Użytkownicy</h3>
+
+                <div id="usersContent"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEAGUES -->
+
+        <section id="admin-leagues"
+                 class="admin-pane">
+
+            <div class="admin-section">
+
+                <h3>⚽ Ligi</h3>
+
+                <div id="adminLeaguesContent"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS -->
+
+        <section id="admin-results"
+                 class="admin-pane">
+
+            <div class="admin-section">
+
+                <h3>🏆 Oficjalne wyniki</h3>
+
+                <div class="notice">
+
+                    Ranking zostanie opublikowany tylko wtedy,
+                    gdy:
+                    <br>
+                    1. minie termin głosowania,
+                    <br>
+                    2. administrator wpisze pełną tabelę,
+                    <br>
+                    3. administrator zatwierdzi wyniki.
+
+                </div>
+
+                <div id="resultsContent"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RANKINGS -->
+
+        <section id="admin-rankings"
+                 class="admin-pane">
+
+            <div class="admin-section">
+
+                <h3>📈 Rankingi</h3>
+
+                <div id="adminRankingsContent"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BACKUP -->
+
+        <section id="admin-backup"
+                 class="admin-pane">
+
+            <div class="admin-section">
+
+                <h3>💾 Kopia danych</h3>
+
+                <div class="warning-box">
+
+                    Backup zawiera użytkowników,
+                    typowania, wyniki i ustawienia.
+                    Nie udostępniaj pliku innym osobom.
+
+                </div>
+
+                <br>
+
+                <div class="admin-actions">
+
+                    <button class="success"
+                            onclick="exportBackup()">
+                        ⬇️ Eksportuj bazę
+                    </button>
+
+                    <button onclick="document.getElementById('importFile').click()">
+                        ⬆️ Importuj bazę
+                    </button>
+
+                    <button class="danger"
+                            onclick="factoryReset()">
+                        🗑️ Wyczyść dane
+                    </button>
+
+                </div>
+
+                <input id="importFile"
+                       type="file"
+                       accept=".json"
+                       class="hidden">
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+
+        <section id="admin-settings"
+                 class="admin-pane">
+
+            <div class="admin-section">
+
+                <h3>⚙️ Punktacja</h3>
+
+                <div class="score-box">
+
+                    <div>
+
+                        <label>Dokładne miejsce</label>
+
+                        <input id="scoreExact"
+                               type="number"
+                               min="0">
+
+                    </div>
+
+                    <div>
+
+                        <label>Różnica 1</label>
+
+                        <input id="scoreDiff1"
+                               type="number"
+                               min="0">
+
+                    </div>
+
+                    <div>
+
+                        <label>Różnica 2</label>
+
+                        <input id="scoreDiff2"
+                               type="number"
+                               min="0">
+
+                    </div>
+
+                    <div>
+
+                        <label>Pozostałe</label>
+
+                        <input id="scoreOther"
+                               type="number"
+                               min="0">
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button class="success"
+                        onclick="saveScoring()">
+                    💾 Zapisz punktację
+                </button>
+
+            </div>
+
+
+            <div class="admin-section">
+
+                <h3>🔐 Administrator</h3>
+
+                <p>
+                    <b>E-mail:</b>
+                    admin@typujlige.pl
+                </p>
+
+                <p>
+                    <b>Hasło:</b>
+                    Admin123!
+                </p>
+
+                <div class="warning-box">
+
+                    To jest wersja demonstracyjna.
+                    Dane administratora znajdują się
+                    po stronie klienta i nie są bezpieczne
+                    dla prawdziwej aplikacji.
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+</div>
+
+
+<footer>
+<div class="container">
+    TypujLigę 2.0 © 2026/2027
+</div>
+</footer>
+
+
+<script>
+
+/* =========================================================
+   KONFIGURACJA ADMINISTRATORA
+   ========================================================= */
+
+const ADMIN_EMAIL = "admin@typujlige.pl";
+const ADMIN_PASSWORD = "Admin123!";
+
+
+/* =========================================================
+   LIGI 2026/2027
+   ========================================================= */
+
+const LEAGUES = {
+
+    ekstraklasa: {
+
+        id:"ekstraklasa",
+        name:"Ekstraklasa",
+        shortName:"Ekstraklasa",
+        season:"2026/2027",
+        endDate:"2027-05-22",
+
+        teams:[
+            "Górnik Zabrze",
+            "Jagiellonia Białystok",
+            "Legia Warszawa",
+            "Cracovia",
+            "Lech Poznań",
+            "GKS Katowice",
+            "Motor Lublin",
+            "Piast Gliwice",
+            "Radomiak Radom",
+            "Raków Częstochowa",
+            "Widzew Łódź",
+            "Wieczysta Kraków",
+            "Wisła Kraków",
+            "Wisła Płock",
+            "Zagłębie Lubin",
+            "Śląsk Wrocław",
+            "Korona Kielce",
+            "Pogoń Szczecin"
+        ]
+
+    },
+
+
+    liga1: {
+
+        id:"liga1",
+        name:"1. Liga",
+        shortName:"1 Liga",
+        season:"2026/2027",
+        endDate:"2027-05-24",
+
+        teams:[
+            "Arka Gdynia",
+            "ŁKS Łódź",
+            "Lechia Gdańsk",
+            "Odra Opole",
+            "Podbeskidzie Bielsko-Biała",
+            "Warta Poznań",
+            "Ruch Chorzów",
+            "Polonia Bytom",
+            "Polonia Warszawa",
+            "Miedź Legnica",
+            "Bruk-Bet Termalica Nieciecza",
+            "Stal Rzeszów",
+            "Puszcza Niepołomice",
+            "Chrobry Głogów",
+            "Pogoń Siedlce",
+            "Unia Skierniewice",
+            "Stal Mielec",
+            "Pogoń Grodzisk Mazowiecki"
+        ]
+
+    },
+
+
+    liga2: {
+
+        id:"liga2",
+        name:"2. Liga",
+        shortName:"2 Liga",
+        season:"2026/2027",
+        endDate:"2027-05-30",
+
+        teams:[
+            "Avia Świdnik",
+            "Podhale Nowy Targ",
+            "Stal Stalowa Wola",
+            "Górnik Łęczna",
+            "Sokół Kleczew",
+            "Zawisza Bydgoszcz",
+            "Hutnik Kraków",
+            "Sandecja Nowy Sącz",
+            "Chojniczanka Chojnice",
+            "GKS Tychy",
+            "Lechia Zielona Góra",
+            "Olimpia Grudziądz",
+            "Rekord Bielsko-Biała",
+            "Resovia",
+            "Znicz Pruszków",
+            "Świt Szczecin",
+            "Śląsk II Wrocław",
+            "Legia II Warszawa"
+        ]
+
+    },
+
+
+    liga3g1: {
+
+        id:"liga3g1",
+        name:"3. Liga – Grupa I",
+        shortName:"3 Liga G1",
+        season:"2026/2027",
+        endDate:"2027-05-30",
+
+        teams:[
+            "Jagiellonia II Białystok",
+            "KS CK Troszyn",
+            "KTS Weszło Warszawa",
+            "Lechia Tomaszów Mazowiecki",
+            "Mazovia Mińsk Mazowiecki",
+            "Mławianka Mława",
+            "Olimpia Elbląg",
+            "Olimpia Zambrów",
+            "Pelikan Łowicz",
+            "Polonia Lidzbark Warmiński",
+            "Warta Sieradz",
+            "Widzew II Łódź",
+            "Wigry Suwałki",
+            "Wisła II Płock",
+            "Ząbkovia Ząbki",
+            "ŁKS II Łódź",
+            "ŁKS Łomża",
+            "Świt Nowy Dwór Mazowiecki"
+        ]
+
+    },
+
+
+    liga3g2: {
+
+        id:"liga3g2",
+        name:"3. Liga – Grupa II",
+        shortName:"3 Liga G2",
+        season:"2026/2027",
+        endDate:"2027-05-30",
+
+        teams:[
+            "Bałtyk Koszalin",
+            "Polski Cukier Kluczevia Stargard",
+            "Lipno Stęszew",
+            "Polonia Środa Wielkopolska",
+            "Noteć Czarnków",
+            "Unia Swarzędz",
+            "Elana Toruń",
+            "Flota Świnoujście",
+            "Wikęd Luzino",
+            "Chemik Bydgoszcz",
+            "Wda Świecie",
+            "Gedania Gdańsk",
+            "Lech II Poznań",
+            "Błękitni Stargard",
+            "Victoria Września",
+            "Grom Nowy Staw",
+            "KKS Kalisz",
+            "Kotwica Kórnik"
+        ]
+
+    },
+
+
+    liga3g3: {
+
+        id:"liga3g3",
+        name:"3. Liga – Grupa III",
+        shortName:"3 Liga G3",
+        season:"2026/2027",
+        endDate:"2027-05-30",
+
+        teams:[
+            "Barycz Sułów",
+            "Carina Gubin",
+            "Górnik Polkowice",
+            "Karkonosze Jelenia Góra",
+            "LKS Goczałkowice-Zdrój",
+            "MKS Kluczbork",
+            "Miedź II Legnica",
+            "Odra Bytom Odrzański",
+            "Polonia Nysa",
+            "ROW 1964 Rybnik",
+            "Sparta Katowice",
+            "Stal Brzeg",
+            "Stilon Gorzów Wielkopolski",
+            "Słowianin Wolibórz",
+            "Warta Gorzów",
+            "Zagłębie II Lubin",
+            "Zagłębie Sosnowiec",
+            "Ślęza Wrocław"
+        ]
+
+    },
+
+
+    liga3g4: {
+
+        id:"liga3g4",
+        name:"3. Liga – Grupa IV",
+        shortName:"3 Liga G4",
+        season:"2026/2027",
+        endDate:"2027-05-30",
+
+        teams:[
+            "AKS 1947 Busko-Zdrój",
+            "Chełmianka Chełm",
+            "JKS Jarosław",
+            "Hetman Zamość",
+            "Moravia Morawica",
+            "Naprzód Jędrzejów",
+            "Wieczysta II Kraków",
+            "Wisłoka Dębica",
+            "KSZO Ostrowiec Świętokrzyski",
+            "Czarni Połaniec",
+            "Korona II Kielce",
+            "Podlasie Biała Podlaska",
+            "Star Starachowice",
+            "Sokół Kolbuszowa Dolna",
+            "Pogoń-Sokół Lubaczów",
+            "Siarka Tarnobrzeg",
+            "Wisła II Kraków",
+            "Wiślanie Skawina"
+        ]
+
+    }
+
+};
+
+
+const leagues = Object.values(LEAGUES);
+
+
+/* =========================================================
+   DANE
+   ========================================================= */
+
+const DEFAULT_SETTINGS = {
+
+    scoreExact:5,
+    scoreDiff1:3,
+    scoreDiff2:1,
+    scoreOther:0
+
+};
+
+
+let db = {
+
+    users:[],
+    guesses:{},
+    officialResults:{},
+    settings:{...DEFAULT_SETTINGS},
+    currentUser:null
+
+};
+
+
+let currentLeagueId = null;
+
+
+/* =========================================================
+   LOCAL STORAGE
+   ========================================================= */
+
+function loadDB(){
+
+    const saved =
+        localStorage.getItem("typujlige_db");
+
+    if(saved){
+
+        try{
+
+            db = JSON.parse(saved);
+
+        }catch(e){
+
+            db = {
+                users:[],
+                guesses:{},
+                officialResults:{},
+                settings:{...DEFAULT_SETTINGS},
+                currentUser:null
+            };
+
+        }
+
+    }
+
+    if(!db.settings){
+        db.settings = {...DEFAULT_SETTINGS};
+    }
+
+    if(!db.users){
+        db.users = [];
+    }
+
+    if(!db.guesses){
+        db.guesses = {};
+    }
+
+    if(!db.officialResults){
+        db.officialResults = {};
+    }
+
+}
+
+
+function saveDB(){
+
+    localStorage.setItem(
+        "typujlige_db",
+        JSON.stringify(db)
+    );
+
+}
+
+
+/* =========================================================
+   UŻYTKOWNIK
+   ========================================================= */
+
+function getCurrentUser(){
+
+    return db.currentUser || null;
+
+}
+
+
+function isAdmin(){
+
+    const user =
+        getCurrentUser();
+
+    return user &&
+           user.role === "admin";
+
+}
+
+
+function updateHeader(){
+
+    const user =
+        getCurrentUser();
+
+    const loginButton =
+        document.getElementById("loginButton");
+
+    const logoutButton =
+        document.getElementById("logoutButton");
+
+    const adminButton =
+        document.getElementById("adminButton");
+
+    if(user){
+
+        loginButton.classList.add("hidden");
+        logoutButton.classList.remove("hidden");
+
+        if(user.role === "admin"){
+            adminButton.classList.remove("hidden");
+        }else{
+            adminButton.classList.add("hidden");
+        }
+
+    }else{
+
+        loginButton.classList.remove("hidden");
+        logoutButton.classList.add("hidden");
+        adminButton.classList.add("hidden");
+
+    }
+
+    renderCurrentUser();
+
+}
+
+
+function renderCurrentUser(){
+
+    const box =
+        document.getElementById("currentUserBox");
+
+    if(!box) return;
+
+    const user =
+        getCurrentUser();
+
+    if(!user){
+
+        box.innerHTML = `
+            <div class="notice">
+                👤 Nie jesteś zalogowany.
+                Zaloguj się, aby zapisać typowanie.
+            </div>
+        `;
+
+        return;
+    }
+
+    box.innerHTML = `
+        <div class="notice">
+            👤 Zalogowano jako:
+            <b>${escapeHTML(user.name)}</b>
+            (${escapeHTML(user.email)})
+        </div>
+    `;
+
+}
+
+
+/* =========================================================
+   NAWIGACJA
+   ========================================================= */
+
+function hideAllPages(){
+
+    [
+        "homePage",
+        "typingPage",
+        "rankingsPage",
+        "loginPage",
+        "registerPage"
+    ].forEach(id=>{
+
+        document
+            .getElementById(id)
+            ?.classList.add("hidden");
+
+    });
+
+}
+
+
+function showHome(){
+
+    hideAllPages();
+
+    document
+        .getElementById("homePage")
+        .classList.remove("hidden");
+
+    renderLeagueCards();
+
+}
+
+
+function openLogin(){
+
+    hideAllPages();
+
+    document
+        .getElementById("loginPage")
+        .classList.remove("hidden");
+
+}
+
+
+function showRegister(){
+
+    hideAllPages();
+
+    document
+        .getElementById("registerPage")
+        .classList.remove("hidden");
+
+}
+
+
+function showRankings(){
+
+    hideAllPages();
+
+    document
+        .getElementById("rankingsPage")
+        .classList.remove("hidden");
+
+    renderPublicRankings();
+
+}
+
+
+/* =========================================================
+   REJESTRACJA
+   ========================================================= */
+
+function register(){
+
+    const name =
+        document
+            .getElementById("registerName")
+            .value
+            .trim();
+
+    const email =
+        document
+            .getElementById("registerEmail")
+            .value
+            .trim()
+            .toLowerCase();
+
+    const password =
+        document
+            .getElementById("registerPassword")
+            .value;
+
+    const msg =
+        document.getElementById("registerMessage");
+
+    if(name.length < 2){
+
+        msg.innerHTML =
+            `<div class="message">
+                Podaj poprawne imię/pseudonim.
+             </div>`;
+
+        return;
+    }
+
+    if(!email.includes("@")){
+
+        msg.innerHTML =
+            `<div class="message">
+                Podaj poprawny adres e-mail.
+             </div>`;
+
+        return;
+    }
+
+    if(password.length < 6){
+
+        msg.innerHTML =
+            `<div class="message">
+                Hasło musi mieć minimum 6 znaków.
+             </div>`;
+
+        return;
+    }
+
+    if(db.users.some(u=>u.email===email)){
+
+        msg.innerHTML =
+            `<div class="message">
+                Konto z tym e-mailem już istnieje.
+             </div>`;
+
+        return;
+    }
+
+    db.users.push({
+
+        id:Date.now().toString(),
+        name,
+        email,
+        password,
+        role:"user",
+        createdAt:new Date().toISOString()
+
+    });
+
+    saveDB();
+
+    msg.innerHTML =
+        `<div class="message">
+            Konto utworzone. Możesz się teraz zalogować.
+         </div>`;
+
+}
+
+
+/* =========================================================
+   LOGOWANIE
+   ========================================================= */
+
+function login(){
+
+    const email =
+        document
+            .getElementById("loginEmail")
+            .value
+            .trim()
+            .toLowerCase();
+
+    const password =
+        document
+            .getElementById("loginPassword")
+            .value;
+
+    const msg =
+        document.getElementById("loginMessage");
+
+
+    /* ADMIN */
+
+    if(
+        email === ADMIN_EMAIL &&
+        password === ADMIN_PASSWORD
+    ){
+
+        db.currentUser = {
+
+            id:"ADMIN",
+            name:"Administrator",
+            email:ADMIN_EMAIL,
+            role:"admin"
+
+        };
+
+        saveDB();
+
+        updateHeader();
+        showHome();
+
+        return;
+    }
+
+
+    const user =
+        db.users.find(
+            u =>
+                u.email === email &&
+                u.password === password
+        );
+
+
+    if(!user){
+
+        msg.innerHTML =
+            `<div class="message">
+                Nieprawidłowy e-mail lub hasło.
+             </div>`;
+
+        return;
+    }
+
+
+    db.currentUser = {
+
+        id:user.id,
+        name:user.name,
+        email:user.email,
+        role:"user"
+
+    };
+
+
+    saveDB();
+
+    updateHeader();
+
+    showHome();
+
+}
+
+
+function logout(){
+
+    db.currentUser = null;
+
+    saveDB();
+
+    updateHeader();
+
+    showHome();
+
+}
+
+
+/* =========================================================
+   KARTY LIG
+   ========================================================= */
+
+function renderLeagueCards(){
+
+    const container =
+        document.getElementById("leagueCards");
+
+    if(!container) return;
+
+    container.innerHTML = "";
+
+    leagues.forEach(league=>{
+
+        const closed =
+            isVotingClosed(league);
+
+        const released =
+            isRankingReleased(league);
+
+        const card =
+            document.createElement("div");
+
+        card.className = "league-card";
+
+        card.innerHTML = `
+
+            <div class="league-card-icon">
+                ⚽
+            </div>
+
+            <h3>
+                ${escapeHTML(league.name)}
+            </h3>
+
+            <p>
+                Sezon ${league.season}
+            </p>
+
+            <p>
+                ${league.teams.length} drużyn
+            </p>
+
+            <p>
+                Koniec głosowania:
+                <b>${formatDate(league.endDate)}</b>
+            </p>
+
+            <p class="${
+                closed
+                ? "status-closed"
+                : "status-open"
+            }">
+
+                ${
+                    closed
+                    ? "🔒 Głosowanie zakończone"
+                    : "🟢 Głosowanie otwarte"
+                }
+
+            </p>
+
+            ${
+                released
+                ? `
+                    <p style="color:#4ade80;font-weight:900">
+                        🏆 Ranking opublikowany
+                    </p>
+                  `
+                : ""
+            }
+
+            <button
+                class="${
+                    closed
+                    ? "secondary"
+                    : "success"
+                }"
+                onclick="openTyping('${league.id}')">
+
+                ${
+                    closed
+                    ? "👁️ Zobacz typowanie"
+                    : "✏️ Typuj"
+                }
+
+            </button>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================================
+   TYPING
+   ========================================================= */
+
+function openTyping(leagueId){
+
+    const league =
+        LEAGUES[leagueId];
+
+    if(!league) return;
+
+    currentLeagueId = leagueId;
+
+    hideAllPages();
+
+    document
+        .getElementById("typingPage")
+        .classList.remove("hidden");
+
+    document
+        .getElementById("typingTitle")
+        .textContent =
+            `${league.name} ${league.season}`;
+
+    renderTypingTeams(league);
+    renderTypingStatus(league);
+    renderTypingInfo(league);
+
+}
+
+
+function renderTypingTeams(league){
+
+    const container =
+        document.getElementById("typingTeams");
+
+    container.innerHTML = "";
+
+    let teams =
+        getSavedGuess(league.id);
+
+    if(!teams){
+
+        teams =
+            [...league.teams];
+
+    }
+
+
+    teams.forEach((team,index)=>{
+
+        const row =
+            document.createElement("div");
+
+        row.className = "typing-team";
+
+        row.dataset.team = team;
+
+        row.innerHTML = `
+
+            <span class="position">
+                ${index+1}
+            </span>
+
+            <span class="team-name">
+                ${escapeHTML(team)}
+            </span>
+
+            <button
+                class="move-up"
+                onclick="moveTeam(this,-1)"
+                ${
+                    isVotingClosed(league)
+                    ? "disabled"
+                    : ""
+                }>
+                ▲
+            </button>
+
+            <button
+                class="move-down"
+                onclick="moveTeam(this,1)"
+                ${
+                    isVotingClosed(league)
+                    ? "disabled"
+                    : ""
+                }>
+                ▼
+            </button>
+
+        `;
+
+        container.appendChild(row);
+
+    });
+
+
+    const saveButton =
+        document.getElementById("saveGuessButton");
+
+    if(isVotingClosed(league)){
+
+        saveButton.disabled = true;
+
+        saveButton.textContent =
+            "🔒 Głosowanie zakończone";
+
+    }else{
+
+        saveButton.disabled = false;
+
+        saveButton.textContent =
+            "💾 Zapisz typowanie";
+
+    }
+
+}
+
+
+function moveTeam(button,direction){
+
+    const row =
+        button.closest(".typing-team");
+
+    const container =
+        row.parentElement;
+
+
+    if(direction === -1){
+
+        const previous =
+            row.previousElementSibling;
+
+        if(previous){
+
+            container.insertBefore(
+                row,
+                previous
+            );
+
+        }
+
+    }else{
+
+        const next =
+            row.nextElementSibling;
+
+        if(next){
+
+            container.insertBefore(
+                next,
+                row
+            );
+
+        }
+
+    }
+
+    updatePositions();
+
+}
+
+
+function updatePositions(){
+
+    document
+        .querySelectorAll(
+            "#typingTeams .typing-team"
+        )
+        .forEach((row,index)=>{
+
+            row
+                .querySelector(".position")
+                .textContent =
+                    index+1;
+
+        });
+
+}
+
+
+/* =========================================================
+   ZAPIS TYPOWANIA
+   ========================================================= */
+
+function saveGuess(){
+
+    const user =
+        getCurrentUser();
+
+    if(!user){
+
+        alert(
+            "Musisz się najpierw zalogować."
+        );
+
+        openLogin();
+
+        return;
+    }
+
+
+    const league =
+        LEAGUES[currentLeagueId];
+
+
+    if(isVotingClosed(league)){
+
+        alert(
+            "Głosowanie dla tej ligi jest już zakończone."
+        );
+
+        return;
+    }
+
+
+    const teams =
+        Array.from(
+            document.querySelectorAll(
+                "#typingTeams .typing-team"
+            )
+        ).map(row=>row.dataset.team);
+
+
+    if(teams.length !== league.teams.length){
+
+        alert("Nieprawidłowa liczba drużyn.");
+
+        return;
+    }
+
+
+    if(new Set(teams).size !== teams.length){
+
+        alert(
+            "Każda drużyna może występować tylko raz."
+        );
+
+        return;
+    }
+
+
+    if(!db.guesses[user.id]){
+
+        db.guesses[user.id] = {};
+
+    }
+
+
+    db.guesses[user.id][league.id] = {
+
+        teams,
+        savedAt:new Date().toISOString()
+
+    };
+
+
+    saveDB();
+
+    alert(
+        "Typowanie zostało zapisane."
+    );
+
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+function isVotingClosed(league){
+
+    const end =
+        new Date(
+            league.endDate + "T23:59:59"
+        );
+
+    return new Date() > end;
+
+}
+
+
+function isRankingReleased(league){
+
+    const official =
+        db.officialResults[league.id];
+
+    return (
+        isVotingClosed(league) &&
+        official &&
+        official.approved === true &&
+        Array.isArray(official.teams) &&
+        official.teams.length === league.teams.length
+    );
+
+}
+
+
+function renderTypingStatus(league){
+
+    const box =
+        document.getElementById("typingStatus");
+
+    if(isVotingClosed(league)){
+
+        box.innerHTML = `
+
+            <div class="warning-box">
+
+                🔒 Głosowanie zakończone.
+
+                <br>
+
+                Termin:
+                <b>${formatDate(league.endDate)}</b>
+
+                ${
+                    isRankingReleased(league)
+                    ? `
+                        <br><br>
+                        🏆 Ranking został opublikowany.
+                      `
+                    : `
+                        <br><br>
+                        Ranking oczekuje na zatwierdzenie
+                        oficjalnych wyników.
+                      `
+                }
+
+            </div>
+
+        `;
+
+    }else{
+
+        box.innerHTML = `
+
+            <div class="notice">
+
+                🟢 Głosowanie trwa.
+
+                <br>
+
+                Głosowanie kończy się:
+                <b>${formatDate(league.endDate)}</b>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+function renderTypingInfo(league){
+
+    const box =
+        document.getElementById("typingInfo");
+
+    const user =
+        getCurrentUser();
+
+    const saved =
+        user
+        ? getSavedGuess(league.id)
+        : null;
+
+    box.innerHTML = `
+
+        <p>
+            <b>Liga:</b><br>
+            ${escapeHTML(league.name)}
+        </p>
+
+        <p>
+            <b>Sezon:</b><br>
+            ${league.season}
+        </p>
+
+        <p>
+            <b>Drużyn:</b><br>
+            ${league.teams.length}
+        </p>
+
+        <p>
+            <b>Koniec głosowania:</b><br>
+            ${formatDate(league.endDate)}
+        </p>
+
+        <p>
+            <b>Status:</b><br>
+            ${
+                saved
+                ? "💾 Typowanie zapisane"
+                : "⚪ Brak zapisanego typowania"
+            }
+        </p>
+
+        <div class="notice">
+
+            <b>Punktacja:</b><br>
+            Dokładne miejsce:
+            ${db.settings.scoreExact} pkt<br>
+            Różnica 1:
+            ${db.settings.scoreDiff1} pkt<br>
+            Różnica 2:
+            ${db.settings.scoreDiff2} pkt<br>
+            Pozostałe:
+            ${db.settings.scoreOther} pkt
+
+        </div>
+
+    `;
+
+}
+
+
+function getSavedGuess(leagueId){
+
+    const user =
+        getCurrentUser();
+
+    if(!user) return null;
+
+    const item =
+        db.guesses[user.id]?.[leagueId];
+
+    return item
+        ? item.teams
+        : null;
+
+}
+
+
+/* =========================================================
+   RANKING PUBLICZNY
+   ========================================================= */
+
+function renderPublicRankings(){
+
+    const container =
+        document.getElementById("rankingsContent");
+
+    container.innerHTML = "";
+
+    leagues.forEach(league=>{
+
+        const card =
+            document.createElement("div");
+
+        card.className = "rank-card";
+
+        if(!isRankingReleased(league)){
+
+            card.innerHTML = `
+
+                <h2>
+                    ${escapeHTML(league.name)}
+                </h2>
+
+                <p class="small">
+
+                    ${
+                        isVotingClosed(league)
+                        ? "🔒 Głosowanie zakończone, ale ranking nie został jeszcze opublikowany."
+                        : "🗳️ Ranking będzie dostępny po zakończeniu głosowania."
+
+                    }
+
+                </p>
+
+            `;
+
+        }else{
+
+            const ranking =
+                calculateRanking(league);
+
+            card.innerHTML = `
+
+                <h2>
+                    🏆 ${escapeHTML(league.name)}
+                </h2>
+
+                <p class="small">
+                    Ranking końcowy użytkowników
+                </p>
+
+                ${renderRankingRows(ranking)}
+
+            `;
+
+        }
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+function renderRankingRows(ranking){
+
+    if(!ranking.length){
+
+        return `
+            <div class="notice">
+                Brak użytkowników z zapisanym typowaniem.
+            </div>
+        `;
+
+    }
+
+    return ranking.map((item,index)=>`
+
+        <div class="ranking-row">
+
+            <div class="rank-number">
+                ${index+1}.
+            </div>
+
+            <div>
+                <b>${escapeHTML(item.name)}</b>
+            </div>
+
+            <div class="points">
+                ${item.points} pkt
+            </div>
+
+            <div class="date-col small">
+                ${item.guessDate
+                    ? formatDateTime(item.guessDate)
+                    : ""}
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* =========================================================
+   LICZENIE PUNKTÓW
+   ========================================================= */
+
+function calculateRanking(league){
+
+    const official =
+        db.officialResults[league.id];
+
+    if(
+        !official ||
+        !official.approved ||
+        !Array.isArray(official.teams)
+    ){
+
+        return [];
+
+    }
+
+
+    const results = [];
+
+
+    Object.entries(db.guesses).forEach(
+        ([userId,guessMap])=>{
+
+            const guess =
+                guessMap?.[league.id];
+
+            if(!guess) return;
+
+            const user =
+                userId === "ADMIN"
+                ? {
+                    name:"Administrator"
+                  }
+                : db.users.find(
+                    u=>u.id===userId
+                  );
+
+            if(!user) return;
+
+
+            let points = 0;
+
+            guess.teams.forEach(
+                (team,predictedIndex)=>{
+
+                    const actualIndex =
+                        official.teams.indexOf(team);
+
+                    if(actualIndex === -1)
+                        return;
+
+                    const predicted =
+                        predictedIndex + 1;
+
+                    const actual =
+                        actualIndex + 1;
+
+                    const diff =
+                        Math.abs(
+                            predicted - actual
+                        );
+
+
+                    if(diff === 0){
+
+                        points +=
+                            Number(
+                                db.settings.scoreExact
+                            );
+
+                    }else if(diff === 1){
+
+                        points +=
+                            Number(
+                                db.settings.scoreDiff1
+                            );
+
+                    }else if(diff === 2){
+
+                        points +=
+                            Number(
+                                db.settings.scoreDiff2
+                            );
+
+                    }else{
+
+                        points +=
+                            Number(
+                                db.settings.scoreOther
+                            );
+
+                    }
+
+                }
+            );
+
+
+            results.push({
+
+                userId,
+                name:user.name,
+                points,
+                guessDate:guess.savedAt
+
+            });
+
+        }
+    );
+
+
+    results.sort(
+        (a,b)=>b.points-a.points
+    );
+
+
+    return results;
+
+}
+
+
+/* =========================================================
+   ADMIN
+   ========================================================= */
+
+function openAdmin(){
+
+    if(!isAdmin()){
+
+        alert(
+            "Brak uprawnień administratora."
+        );
+
+        return;
+    }
+
+    document
+        .getElementById("adminModal")
+        .classList.remove("hidden");
+
+    renderAdmin();
+
+}
+
+
+function closeAdmin(){
+
+    document
+        .getElementById("adminModal")
+        .classList.add("hidden");
+
+}
+
+
+function adminTab(tab,button){
+
+    document
+        .querySelectorAll(".admin-pane")
+        .forEach(
+            pane =>
+                pane.classList.remove("active")
+        );
+
+
+    document
+        .querySelectorAll(".admin-tab")
+        .forEach(
+            btn =>
+                btn.classList.remove("active")
+        );
+
+
+    document
+        .getElementById(
+            "admin-" + tab
+        )
+        ?.classList.add("active");
+
+
+    button?.classList.add("active");
+
+
+    renderAdmin();
+
+}
+
+
+function renderAdmin(){
+
+    if(!isAdmin()) return;
+
+    renderDashboard();
+    renderUsers();
+    renderAdminLeagues();
+    renderResultsAdmin();
+    renderAdminRankings();
+    renderSettings();
+
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+function renderDashboard(){
+
+    const box =
+        document.getElementById(
+            "dashboardContent"
+        );
+
+    const totalUsers =
+        db.users.length;
+
+    const totalGuesses =
+        Object.values(db.guesses)
+            .reduce(
+                (sum,map)=>
+                    sum + Object.keys(map||{}).length,
+                0
+            );
+
+    const released =
+        leagues.filter(
+            l=>isRankingReleased(l)
+        ).length;
+
+
+    box.innerHTML = `
+
+        <div class="admin-grid">
+
+            <div class="notice">
+
+                <h3>👥 Użytkownicy</h3>
+
+                <strong style="font-size:30px">
+                    ${totalUsers}
+                </strong>
+
+            </div>
+
+            <div class="notice">
+
+                <h3>📝 Typowania</h3>
+
+                <strong style="font-size:30px">
+                    ${totalGuesses}
+                </strong>
+
+            </div>
+
+            <div class="notice">
+
+                <h3>🏆 Rankingi</h3>
+
+                <strong style="font-size:30px">
+                    ${released}
+                </strong>
+
+            </div>
+
+            <div class="notice">
+
+                <h3>⚽ Ligi</h3>
+
+                <strong style="font-size:30px">
+                    ${leagues.length}
+                </strong>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   UŻYTKOWNICY ADMIN
+   ========================================================= */
+
+function renderUsers(){
+
+    const box =
+        document.getElementById(
+            "usersContent"
+        );
+
+    if(!db.users.length){
+
+        box.innerHTML =
+            `<p class="small">
+                Brak zarejestrowanych użytkowników.
+             </p>`;
+
+        return;
+    }
+
+
+    box.innerHTML = `
+
+        <div class="user-row">
+
+            <b>Nazwa</b>
+            <b>E-mail</b>
+            <b>Akcja</b>
+
+        </div>
+
+        ${
+            db.users.map(user=>`
+
+                <div class="user-row">
+
+                    <div>
+                        ${escapeHTML(user.name)}
+                    </div>
+
+                    <div>
+                        ${escapeHTML(user.email)}
+                    </div>
+
+                    <div>
+
+                        <button
+                            class="danger"
+                            onclick="deleteUser('${user.id}')">
+                            Usuń
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `).join("")
+        }
+
+    `;
+
+}
+
+
+function deleteUser(id){
+
+    if(
+        !confirm(
+            "Czy na pewno usunąć użytkownika?"
+        )
+    ) return;
+
+
+    db.users =
+        db.users.filter(
+            u=>u.id!==id
+        );
+
+
+    delete db.guesses[id];
+
+    saveDB();
+
+    renderAdmin();
+
+}
+
+
+/* =========================================================
+   ADMIN - LIGI
+   ========================================================= */
+
+function renderAdminLeagues(){
+
+    const box =
+        document.getElementById(
+            "adminLeaguesContent"
+        );
+
+
+    box.innerHTML =
+        leagues.map(league=>`
+
+            <div class="admin-section">
+
+                <h3>
+                    ${escapeHTML(league.name)}
+                </h3>
+
+                <p class="small">
+
+                    Sezon:
+                    ${league.season}
+
+                    <br>
+
+                    Drużyn:
+                    ${league.teams.length}
+
+                    <br>
+
+                    Koniec głosowania:
+                    ${formatDate(league.endDate)}
+
+                </p>
+
+                <p class="${
+                    isVotingClosed(league)
+                    ? "status-closed"
+                    : "status-open"
+                }">
+
+                    ${
+                        isVotingClosed(league)
+                        ? "🔒 Zamknięta"
+                        : "🟢 Otwarta"
+                    }
+
+                </p>
+
+            </div>
+
+        `).join("");
+
+}
+
+
+/* =========================================================
+   ADMIN - WYNIKI
+   ========================================================= */
+
+function renderResultsAdmin(){
+
+    const box =
+        document.getElementById(
+            "resultsContent"
+        );
+
+    box.innerHTML = "";
+
+
+    leagues.forEach(league=>{
+
+        const official =
+            db.officialResults[league.id];
+
+
+        const section =
+            document.createElement("div");
+
+        section.className =
+            "admin-section";
+
+
+        const current =
+            official?.teams ||
+            [...league.teams];
+
+
+        section.innerHTML = `
+
+            <h3>
+                ${escapeHTML(league.name)}
+            </h3>
+
+            <p class="small">
+
+                Głosowanie kończy się:
+                ${formatDate(league.endDate)}
+
+            </p>
+
+            <p class="${
+                isVotingClosed(league)
+                ? "status-closed"
+                : "status-open"
+            }">
+
+                ${
+                    isVotingClosed(league)
+                    ? "🔒 Głosowanie zakończone"
+                    : "🟢 Głosowanie trwa"
+                }
+
+            </p>
+
+            <div id="resultEditor-${league.id}">
+
+                ${current.map((team,index)=>`
+
+                    <div class="admin-team">
+
+                        <b style="width:30px">
+                            ${index+1}.
+                        </b>
+
+                        <span>
+                            ${escapeHTML(team)}
+                        </span>
+
+                        <button
+                            onclick="moveOfficial('${league.id}',${index},-1)">
+                            ▲
+                        </button>
+
+                        <button
+                            onclick="moveOfficial('${league.id}',${index},1)">
+                            ▼
+                        </button>
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+            <div class="admin-actions">
+
+                <button
+                    class="success"
+                    onclick="approveOfficial('${league.id}')">
+
+                    ${
+                        official?.approved
+                        ? "✅ Zatwierdzone"
+                        : "💾 Zatwierdź oficjalną tabelę"
+                    }
+
+                </button>
+
+                <button
+                    class="light"
+                    onclick="resetOfficial('${league.id}')">
+
+                    Przywróć domyślną kolejność
+
+                </button>
+
+            </div>
+
+        `;
+
+
+        box.appendChild(section);
+
+    });
+
+}
+
+
+function getOfficialTeams(leagueId){
+
+    const league =
+        LEAGUES[leagueId];
+
+    const official =
+        db.officialResults[leagueId];
+
+    return official?.teams
+        ? [...official.teams]
+        : [...league.teams];
+
+}
+
+
+function moveOfficial(
+    leagueId,
+    index,
+    direction
+){
+
+    const teams =
+        getOfficialTeams(leagueId);
+
+
+    if(direction === -1){
+
+        if(index <= 0) return;
+
+        [
+            teams[index-1],
+            teams[index]
+        ] =
+        [
+            teams[index],
+            teams[index-1]
+        ];
+
+    }else{
+
+        if(index >= teams.length-1)
+            return;
+
+        [
+            teams[index],
+            teams[index+1]
+        ] =
+        [
+            teams[index+1],
+            teams[index]
+        ];
+
+    }
+
+
+    db.officialResults[leagueId] = {
+
+        teams,
+        approved:false,
+        updatedAt:new Date().toISOString()
+
+    };
+
+
+    saveDB();
+
+    renderResultsAdmin();
+
+}
+
+
+function approveOfficial(leagueId){
+
+    const league =
+        LEAGUES[leagueId];
+
+
+    const teams =
+        getOfficialTeams(leagueId);
+
+
+    if(teams.length !== league.teams.length){
+
+        alert(
+            "Oficjalna tabela ma nieprawidłową liczbę drużyn."
+        );
+
+        return;
+    }
+
+
+    if(new Set(teams).size !== teams.length){
+
+        alert(
+            "Oficjalna tabela zawiera powtórzoną drużynę."
+        );
+
+        return;
+    }
+
+
+    if(
+        !teams.every(
+            team =>
+                league.teams.includes(team)
+        )
+    ){
+
+        alert(
+            "Oficjalna tabela zawiera drużynę spoza tej ligi."
+        );
+
+        return;
+    }
+
+
+    db.officialResults[leagueId] = {
+
+        teams,
+        approved:true,
+        approvedAt:new Date().toISOString()
+
+    };
+
+
+    saveDB();
+
+    alert(
+        "Oficjalna tabela została zatwierdzona."
+    );
+
+    renderAdmin();
+
+    renderPublicRankings();
+
+}
+
+
+function resetOfficial(leagueId){
+
+    if(
+        !confirm(
+            "Przywrócić kolejność startową?"
+        )
+    ) return;
+
+
+    delete db.officialResults[leagueId];
+
+    saveDB();
+
+    renderAdmin();
+
+}
+
+
+/* =========================================================
+   ADMIN - RANKINGI
+   ========================================================= */
+
+function renderAdminRankings(){
+
+    const box =
+        document.getElementById(
+            "adminRankingsContent"
+        );
+
+
+    box.innerHTML =
+        leagues.map(league=>{
+
+            if(!isRankingReleased(league)){
+
+                return `
+
+                    <div class="admin-section">
+
+                        <h3>
+                            ${escapeHTML(league.name)}
+                        </h3>
+
+                        <p class="small">
+
+                            Ranking jeszcze niedostępny.
+
+                        </p>
+
+                    </div>
+
+                `;
+
+            }
+
+
+            const ranking =
+                calculateRanking(league);
+
+
+            return `
+
+                <div class="admin-section">
+
+                    <h3>
+                        🏆 ${escapeHTML(league.name)}
+                    </h3>
+
+                    ${renderRankingRows(ranking)}
+
+                </div>
+
+            `;
+
+        }).join("");
+
+}
+
+
+/* =========================================================
+   ADMIN - USTAWIENIA
+   ========================================================= */
+
+function renderSettings(){
+
+    const exact =
+        document.getElementById(
+            "scoreExact"
+        );
+
+    const diff1 =
+        document.getElementById(
+            "scoreDiff1"
+        );
+
+    const diff2 =
+        document.getElementById(
+            "scoreDiff2"
+        );
+
+    const other =
+        document.getElementById(
+            "scoreOther"
+        );
+
+
+    if(exact) exact.value =
+        db.settings.scoreExact;
+
+    if(diff1) diff1.value =
+        db.settings.scoreDiff1;
+
+    if(diff2) diff2.value =
+        db.settings.scoreDiff2;
+
+    if(other) other.value =
+        db.settings.scoreOther;
+
+}
+
+
+function saveScoring(){
+
+    db.settings = {
+
+        scoreExact:
+            Number(
+                document.getElementById(
+                    "scoreExact"
+                ).value
+            ),
+
+        scoreDiff1:
+            Number(
+                document.getElementById(
+                    "scoreDiff1"
+                ).value
+            ),
+
+        scoreDiff2:
+            Number(
+                document.getElementById(
+                    "scoreDiff2"
+                ).value
+            ),
+
+        scoreOther:
+            Number(
+                document.getElementById(
+                    "scoreOther"
+                ).value
+            )
+
+    };
+
+
+    saveDB();
+
+    updateScoreDisplay();
+
+    alert(
+        "Punktacja została zapisana."
+    );
+
+}
+
+
+function updateScoreDisplay(){
+
+    document.getElementById(
+        "homeScoreExact"
+    ).textContent =
+        db.settings.scoreExact + " pkt";
+
+    document.getElementById(
+        "homeScoreDiff1"
+    ).textContent =
+        db.settings.scoreDiff1 + " pkt";
+
+    document.getElementById(
+        "homeScoreDiff2"
+    ).textContent =
+        db.settings.scoreDiff2 + " pkt";
+
+    document.getElementById(
+        "homeScoreOther"
+    ).textContent =
+        db.settings.scoreOther + " pkt";
+
+}
+
+
+/* =========================================================
+   BACKUP
+   ========================================================= */
+
+function exportBackup(){
+
+    const backup = {
+
+        exportedAt:
+            new Date().toISOString(),
+
+        version:"2.0",
+
+        data:db
+
+    };
+
+
+    const blob =
+        new Blob(
+            [
+                JSON.stringify(
+                    backup,
+                    null,
+                    2
+                )
+            ],
+            {
+                type:"application/json"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const a =
+        document.createElement("a");
+
+    a.href = url;
+
+    a.download =
+        "typujlige-backup.json";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+document
+    .getElementById("importFile")
+    .addEventListener(
+        "change",
+        function(){
+
+            const file =
+                this.files[0];
+
+            if(!file) return;
+
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function(){
+
+                    try{
+
+                        const parsed =
+                            JSON.parse(
+                                reader.result
+                            );
+
+
+                        if(
+                            !parsed.data ||
+                            !parsed.data.users ||
+                            !parsed.data.guesses
+                        ){
+
+                            throw new Error(
+                                "Nieprawidłowy backup"
+                            );
+
+                        }
+
+
+                        if(
+                            !confirm(
+                                "Import zastąpi obecne dane. Kontynuować?"
+                            )
+                        ){
+
+                            return;
+                        }
+
+
+                        db =
+                            parsed.data;
+
+
+                        saveDB();
+
+                        updateHeader();
+                        updateScoreDisplay();
+
+                        alert(
+                            "Backup został zaimportowany."
+                        );
+
+                        renderAdmin();
+
+                    }catch(error){
+
+                        alert(
+                            "Nieprawidłowy plik backupu."
+                        );
+
+                    }
+
+                };
+
+
+            reader.readAsText(file);
+
+        }
+    );
+
+
+function factoryReset(){
+
+    const confirmation =
+        prompt(
+            "Wpisz RESET aby wyczyścić wszystkie dane:"
+        );
+
+
+    if(confirmation !== "RESET")
+        return;
+
+
+    db = {
+
+        users:[],
+        guesses:{},
+        officialResults:{},
+        settings:{...DEFAULT_SETTINGS},
+        currentUser:null
+
+    };
+
+
+    saveDB();
+
+    updateHeader();
+    updateScoreDisplay();
+
+    closeAdmin();
+
+    alert(
+        "Dane zostały wyczyszczone."
+    );
+
+}
+
+
+/* =========================================================
+   NARZĘDZIA
+   ========================================================= */
+
+function formatDate(dateString){
+
+    const date =
+        new Date(
+            dateString + "T12:00:00"
+        );
+
+
+    return date.toLocaleDateString(
+        "pl-PL",
+        {
+            day:"2-digit",
+            month:"2-digit",
+            year:"numeric"
+        }
+    );
+
+}
+
+
+function formatDateTime(dateString){
+
+    if(!dateString) return "";
+
+    const date =
+        new Date(dateString);
+
+    return date.toLocaleString(
+        "pl-PL"
+    );
+
+}
+
+
+function escapeHTML(value){
+
+    return String(value)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+
+}
+
+
+/* =========================================================
+   START APLIKACJI
+   ========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        loadDB();
+
+        updateHeader();
+
+        updateScoreDisplay();
+
+        renderLeagueCards();
+
+        showHome();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
